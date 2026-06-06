@@ -1,0 +1,32 @@
+{
+  "name": "@connected/api",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev src/main/worker.ts --env dev --local --port 8787",
+    "deploy": "wrangler deploy",
+    "deploy:dev": "wrangler deploy --env dev",
+    "deploy:prod": "wrangler deploy --env=\"\"",
+    "db:push": "drizzle-kit push",
+    "db:generate": "drizzle-kit generate",
+    "db:studio": "drizzle-kit studio",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@better-auth/infra": "^0.2.12",
+    "@hono/zod-validator": "^0.7.0",
+    "@neondatabase/serverless": "^1.0.1",
+    "better-auth": "^1.6.14",
+    "drizzle-orm": "^0.45.2",
+    "hono": "^4.8.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20250605.0",
+    "@types/node": "^24.0.3",
+    "dotenv": "^16.4.7",
+    "drizzle-kit": "^0.31.1",
+    "typescript": "^5.8.3",
+    "wrangler": "^4.20.0"
+  }
+}

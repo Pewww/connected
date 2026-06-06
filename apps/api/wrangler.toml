@@ -1,0 +1,25 @@
+name = "connected-api"
+main = "src/main/worker.ts"
+compatibility_date = "2026-06-05"
+compatibility_flags = ["nodejs_compat"]
+
+[vars]
+R2_PUBLIC_BASE_URL = ""
+BETTER_AUTH_URL = "https://connected-api.pewww.workers.dev"
+TRUSTED_ORIGINS = "connected://,http://localhost:8081,http://127.0.0.1:8081"
+
+[[r2_buckets]]
+binding = "IMAGES_BUCKET"
+bucket_name = "connected-images"
+
+[env.dev]
+name = "connected-api-dev"
+
+[env.dev.vars]
+R2_PUBLIC_BASE_URL = ""
+BETTER_AUTH_URL = "https://connected-api-dev.pewww.workers.dev"
+TRUSTED_ORIGINS = "connected://,http://localhost:8081,http://127.0.0.1:8081"
+
+[[env.dev.r2_buckets]]
+binding = "IMAGES_BUCKET"
+bucket_name = "connected-images-dev"

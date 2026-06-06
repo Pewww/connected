@@ -1,0 +1,14 @@
+.DS_Store
+node_modules
+.pnpm-store
+bun.lock
+.env
+.env.*
+!.env.example
+.dev.vars
+.expo
+dist
+.wrangler
+coverage
+ios
+android

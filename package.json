@@ -1,0 +1,14 @@
+{
+  "name": "connected",
+  "private": true,
+  "packageManager": "pnpm@10.18.2",
+  "scripts": {
+    "dev:mobile": "pnpm --filter @connected/mobile start",
+    "dev:api": "pnpm --filter @connected/api dev",
+    "typecheck": "pnpm --filter @connected/api typecheck && pnpm --filter @connected/mobile typecheck",
+    "lint": "pnpm --filter @connected/mobile lint"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3"
+  }
+}
