@@ -2,7 +2,8 @@ import "../global.css";
 import { Stack } from "expo-router";
 import { PortalHost } from "@rn-primitives/portal";
 import { StatusBar } from "expo-status-bar";
-import { AppProvider } from "@/app/providers/app-provider";
+import { AppProvider } from "@/shared/providers/app-provider";
+import { CONNECTED_COLORS } from "@/shared/lib/theme";
 
 export default function RootLayout() {
   return (
@@ -12,7 +13,7 @@ export default function RootLayout() {
         <Stack.Screen name="(auth)" />
       </Stack>
       <PortalHost />
-      <StatusBar style="auto" />
+      <StatusBar style="dark" backgroundColor={CONNECTED_COLORS.paper} />
     </AppProvider>
   );
 }

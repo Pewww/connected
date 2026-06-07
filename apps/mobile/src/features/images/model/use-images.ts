@@ -11,6 +11,8 @@ export function useImages() {
     try {
       const result = await listImages();
       setImages(result.images);
+    } catch {
+      setImages([]);
     } finally {
       setLoading(false);
     }
@@ -22,6 +24,9 @@ export function useImages() {
     void listImages()
       .then((result) => {
         if (active) setImages(result.images);
+      })
+      .catch(() => {
+        if (active) setImages([]);
       })
       .finally(() => {
         if (active) setLoading(false);

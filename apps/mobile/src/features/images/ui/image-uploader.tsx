@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert } from "react-native";
 import * as ImagePicker from "expo-image-picker";
 import { Upload } from "lucide-react-native";
 import { uploadImage } from "@/features/images/model/image-api";
+import { CONNECTED_COLORS } from "@/shared/lib/theme";
 import { Button } from "@/shared/ui/button";
 import { Text } from "@/shared/ui/text";
 
@@ -47,8 +48,8 @@ export function ImageUploader({ onUploaded }: ImageUploaderProps) {
 
   return (
     <Button disabled={loading} onPress={pickAndUpload}>
-      {loading ? <ActivityIndicator color="#fff" /> : <Upload color="#fff" size={18} />}
-      <Text>Upload image</Text>
+      {loading ? <ActivityIndicator color={CONNECTED_COLORS.primaryForeground} /> : <Upload color={CONNECTED_COLORS.primaryForeground} size={18} />}
+      <Text>Add moment</Text>
     </Button>
   );
 }
