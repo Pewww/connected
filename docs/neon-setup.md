@@ -24,6 +24,7 @@ The backend also needs Better Auth settings before protected routes work:
 ```bash
 BETTER_AUTH_SECRET="generate-with-openssl-rand-base64-32"
 BETTER_AUTH_URL="http://127.0.0.1:8787"
+BETTER_AUTH_API_KEY="ba_..."
 TRUSTED_ORIGINS="connected://,http://localhost:8081,http://127.0.0.1:8081"
 ```
 

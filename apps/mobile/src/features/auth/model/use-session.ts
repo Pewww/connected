@@ -19,6 +19,8 @@ export function useSession(): SessionState {
       const result = await authClient.getSession();
       const data = (result as { data?: { user?: User } }).data;
       setUser(data?.user ?? null);
+    } catch {
+      setUser(null);
     } finally {
       setLoading(false);
     }
@@ -38,6 +40,9 @@ export function useSession(): SessionState {
         if (!active) return;
         const data = (result as { data?: { user?: User } }).data;
         setUser(data?.user ?? null);
+      })
+      .catch(() => {
+        if (active) setUser(null);
       })
       .finally(() => {
         if (active) setLoading(false);

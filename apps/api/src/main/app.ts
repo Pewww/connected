@@ -2,6 +2,7 @@ import { Hono } from "hono";
 import { cors } from "hono/cors";
 import type { Env } from "./env";
 import { createAuth } from "@/infrastructure/auth/better-auth";
+import { createAuthEmailOtpRoutes } from "@/presentation/routes/auth-email-otp";
 import { createImageRoutes } from "@/presentation/routes/images";
 import { createMeRoutes } from "@/presentation/routes/me";
 
@@ -18,6 +19,7 @@ export function createApp(env: Env) {
     })
   );
 
+  app.route("/api/auth/email-otp", createAuthEmailOtpRoutes);
   app.on(["GET", "POST"], "/api/auth/*", (c) => createAuth(c.env).handler(c.req.raw));
 
   app.get("/health", (c) =>

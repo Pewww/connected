@@ -1,7 +1,7 @@
-import { SignInScreen } from "@/screens/auth/ui/sign-in-screen";
+import { EmailLoginScreen } from "@/screens/auth/ui/email-login-screen";
 
 export default SignInRoute;
 
 function SignInRoute() {
-  return <SignInScreen />;
+  return <EmailLoginScreen />;
 }

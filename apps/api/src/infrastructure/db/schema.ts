@@ -56,7 +56,7 @@ export const verification = pgTable("verification", {
   expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
   createdAt: timestamp("created_at", { withTimezone: true }).defaultNow().notNull(),
   updatedAt: timestamp("updated_at", { withTimezone: true }).defaultNow().notNull()
-});
+}, (table) => [uniqueIndex("verification_identifier_idx").on(table.identifier)]);
 
 export const images = pgTable("images", {
   id: uuid("id").defaultRandom().primaryKey(),
