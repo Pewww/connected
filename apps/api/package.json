@@ -4,6 +4,7 @@
   "type": "module",
   "scripts": {
     "dev": "wrangler dev src/main/worker.ts --env dev --local --port 8787",
+    "dev:remote": "wrangler dev src/main/worker.ts --env dev --remote --port 8787",
     "deploy": "wrangler deploy",
     "deploy:dev": "wrangler deploy --env dev",
     "deploy:prod": "wrangler deploy --env=\"\"",

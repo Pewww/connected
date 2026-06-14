@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import { env } from "@/shared/config/env";
 import { getAuthCookie } from "./auth-client";
 
@@ -13,7 +14,7 @@ export async function apiRequest<T>(path: string, options: ApiOptions = {}): Pro
     headers.set("Content-Type", "application/json");
   }
 
-  if (options.authenticated ?? true) {
+  if ((options.authenticated ?? true) && Platform.OS !== "web") {
     const cookie = getAuthCookie();
     if (cookie) headers.set("Cookie", cookie);
   }
@@ -22,7 +23,7 @@ export async function apiRequest<T>(path: string, options: ApiOptions = {}): Pro
     ...options,
     headers,
     body: serializeBody(options.body),
-    credentials: "omit"
+    credentials: Platform.OS === "web" ? "include" : "omit"
   });
 
   if (!response.ok) {

@@ -1,5 +1,5 @@
-import { ImagesScreen } from "@/screens/images/ui/images-screen";
+import { Redirect } from "expo-router";
 
 export default function ImagesRoute() {
-  return <ImagesScreen />;
+  return <Redirect href={"/memories" as never} />;
 }
